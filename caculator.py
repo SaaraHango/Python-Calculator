@@ -33,4 +33,17 @@ window.resizable(False, False)
 
 frame = tkinter.Frame(window)
 label = tkinter.Label(frame, text="0", font=("Arial)", 45), background= color_black, foreground= color_white)
+
+label.grid(row=0, column=0)
+
+# implementing the grid of the culculator
+for row in range(row_count):
+    for column in range(column_count)
+    value = button_values[row][column]
+    button = tkinter.Button(frame, text=value, font = "Arial", 30),
+width=column
+           
+           
+frame.pack()
+
 window.mainloop()
