@@ -3,11 +3,12 @@ import tkinter #graphival user interface library
 #set up my calculator, this is  a 2D list, and in there, there are 5 othe lists
 
 button_values = [
-    ["AC", "+/-", "%", "/"], 
-    ["7", "8", "9", "x"],
-    ["4", "5", "6", "-"],
-    ["1", "2", "3", "+"],
-    ["0", ".", "", "="]
+["AC", "+/-", "%", "/"], 
+["7", "8", "9", "x"],
+["4", "5", "6", "-"],
+["1", "2", "3", "+"],
+["0", ".", "", "="]
+
 ]
 
 right_symbols = ["/", "x", "-", "+", "="]
@@ -32,18 +33,24 @@ window.title("Calculator")
 window.resizable(False, False)
 
 frame = tkinter.Frame(window)
-label = tkinter.Label(frame, text="0", font=("Arial)", 45), background= color_black, foreground= color_white)
+label = tkinter.Label(frame, text="0", font=("Arial", 45), background= color_black, foreground= color_white)
 
 label.grid(row=0, column=0)
 
-# implementing the grid of the culculator
+# implementing the grid 
 for row in range(row_count):
-    for column in range(column_count)
-    value = button_values[row][column]
-    button = tkinter.Button(frame, text=value, font = "Arial", 30),
-width=column
-           
-           
+    for column in range(column_count):
+        value = button_values[row][column]
+        button = tkinter.Button(frame, 
+text=value, font=("Arial", 20),
+width=column_count-1, height=1,
+command=lambda value=value:
+button_clicked(value))
+        button.grid(row=row+1, column=column)
+
 frame.pack()
+
+def button_clicked(value): #this is a fuction
+    pass
 
 window.mainloop()
