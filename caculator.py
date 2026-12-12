@@ -3,11 +3,11 @@ import tkinter #graphival user interface library
 #set up my calculator, this is  a 2D list, and in there, there are 5 othe lists
 
 button_values = [
-["AC", "+/-", "%", "/"], 
-["7", "8", "9", "x"],
+["AC", "+/-", "%", "÷"], 
+["7", "8", "9", "×"],
 ["4", "5", "6", "-"],
 ["1", "2", "3", "+"],
-["0", ".", "", "="]
+["0", ".", "√", "="]
 
 ]
 
@@ -35,7 +35,7 @@ window.resizable(False, False)
 frame = tkinter.Frame(window)
 label = tkinter.Label(frame, text="0", font=("Arial", 45), background= color_black, foreground= color_white)
 
-label.grid(row=0, column=0)
+label.grid(row=0, column=0, columnspan=column_count)
 
 # implementing the grid 
 for row in range(row_count):
