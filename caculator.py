@@ -33,7 +33,7 @@ window.title("Calculator")
 window.resizable(False, False)
 
 frame = tkinter.Frame(window)
-label = tkinter.Label(frame, text="0", font=("Arial", 45), background= color_black, foreground= color_white)
+label = tkinter.Label(frame, text="0", font=("Arial", 45), background= color_black, foreground= color_white, anchor="e", width=column_count)
 
 label.grid(row=0, column=0, columnspan=column_count)
 
@@ -56,8 +56,26 @@ command=lambda value=value:button_clicked(value))
 
 frame.pack()
 
+#a+B, A-B, A*B, A/B
+A = "0"
+operator = None
+B = None 
+
 def button_clicked(value): #this is a fuction
-    pass
+    global  right_symbols, top_symbols, label, A, B, operator 
+    if value in right_symbols:
+        pass
+    elif value in top_symbols:
+        pass
+    else: #digits or .
+        if value == ".":
+            pass
+        elif value in "0123456789":
+            if label ["text"] == "0":
+                label["text"] = value #this replaces zero 
+            else: 
+                label["text"] += value #append digit 
+
 #center the window 
 window.update() # this update the window with the new size dimensions
 window_width =window.winfo_width()
@@ -65,4 +83,11 @@ window_height =window.winfo_height()
 screen_width = window.winfo_screenwidth()
 screen_height = window.winfo_screenheight()
 
-window.mainloop()
+window_x = int ((screen_width/2) - (window_width/2))
+window_y = int((screen_height/2) - (window_height/2))
+
+#format "(w)x(h)+(x)+(y)"
+window.geometry(f"{window_width}x{window_height}+{window_x}+{window_y}")
+
+
+window.mainloop() 
